@@ -7,6 +7,7 @@
 """
 import math
 import os
+import re
 
 import requests
 from dotenv import load_dotenv
@@ -18,7 +19,7 @@ app = Flask(__name__)
 
 API_URL = "https://webservice.recruit.co.jp/hotpepper/gourmet/v1/"
 API_KEY = os.environ.get("HOTPEPPER_API_KEY", "")
-PER_PAGE = 10  # 1ページに表示する店舗数
+PER_PAGE = 20  # 1ページに表示する店舗数（多いほどページ数が減る。APIの上限は100）
 
 # APIの range パラメータの値 → 画面に表示する文字
 RANGES = {"1": "300m", "2": "500m", "3": "1km", "4": "2km", "5": "3km"}
@@ -55,10 +56,41 @@ def call_api(**params):
     return results
 
 
+@app.template_filter("budget")
+def format_budget(budget):
+    """APIの予算（例：「1001～1500円」）を「1001円～1500円」の形にそろえる。"""
+    name = budget.get("name", "") if isinstance(budget, dict) else ""
+    name = name.strip().replace("〜", "～").replace("~", "～")
+    if not name:
+        return ""
+    if m := re.fullmatch(r"(\d+)円?～(\d+)円?", name):
+        return f"{m.group(1)}円～{m.group(2)}円"
+    if m := re.fullmatch(r"～(\d+)円?", name):
+        return f"～{m.group(1)}円"
+    if m := re.fullmatch(r"(\d+)円?～", name):
+        return f"{m.group(1)}円～"
+    return name  # 想定外の形式はそのまま表示
+
+
+def read_conditions():
+    """URLから検索条件（範囲・ジャンル・キーワード）を取り出す。不正な値は初期値に戻す。"""
+    range_code = request.args.get("range", DEFAULT_RANGE)
+    if range_code not in RANGES:
+        range_code = DEFAULT_RANGE
+    genre = request.args.get("genre", "")
+    if genre not in GENRES:
+        genre = ""
+    keyword = request.args.get("keyword", "").strip()[:50]
+    return range_code, genre, keyword
+
+
 @app.route("/")
 def index():
+    # 検索結果から「条件を変える」で戻ってきたとき、前回の条件を入力欄に復元する
+    range_code, genre, keyword = read_conditions()
     return render_template(
-        "index.html", ranges=RANGES, default_range=DEFAULT_RANGE, genres=GENRES
+        "index.html", ranges=RANGES, genres=GENRES,
+        selected_range=range_code, selected_genre=genre, keyword=keyword,
     )
 
 
@@ -73,13 +105,7 @@ def search():
     if not (-90 <= lat <= 90 and -180 <= lng <= 180):
         return render_template("error.html", message="位置情報が正しくありません。"), 400
 
-    range_code = request.args.get("range", DEFAULT_RANGE)
-    if range_code not in RANGES:
-        range_code = DEFAULT_RANGE
-    genre = request.args.get("genre", "")
-    if genre not in GENRES:
-        genre = ""
-    keyword = request.args.get("keyword", "").strip()[:50]
+    range_code, genre, keyword = read_conditions()
     page = max(request.args.get("page", 1, type=int), 1)
 
     # --- 2. APIを呼ぶ ---
@@ -109,6 +135,8 @@ def search():
         "results.html",
         shops=results["shop"], total=total, page=page, total_pages=total_pages,
         range_label=RANGES[range_code], page_url=page_url,
+        genre_name=GENRES.get(genre, ""), keyword=keyword,
+        edit_url=url_for("index", range=range_code, genre=genre, keyword=keyword),
     )
 
 
