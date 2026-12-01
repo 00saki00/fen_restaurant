@@ -8,23 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-  <!-- シャッター：最初のタイトル表示とページ遷移で使う（動きは static/shutter.js） -->
-  <div class="shutter is-closed" id="shutter" aria-hidden="true">
-    <div class="shutter__stack">
-      <div class="shutter__block" style="--i:0"></div>
-      <div class="shutter__block" style="--i:1"></div>
-      <div class="shutter__block" style="--i:2"></div>
-      <div class="shutter__block" style="--i:3"></div>
-      <div class="shutter__handle"></div>
-    </div>
-    <div class="shutter__title">
-      <span class="shutter__logo">ちかめし</span>
-      <span class="shutter__sub">近くのごはんを、さがす</span>
-    </div>
-  </div>
-  <noscript><style>.shutter { display: none; }</style></noscript>
+  {% block shutter %}{% endblock %}
   <header class="site-header">
     <a class="logo" href="{{ url_for('index') }}">ちかめし</a>
   </header>
@@ -34,7 +21,6 @@
   <footer class="site-footer">
     <a href="http://webservice.recruit.co.jp/" target="_blank" rel="noopener">Powered by ホットペッパー Webサービス</a>
   </footer>
-  <script src="{{ url_for('static', filename='shutter.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

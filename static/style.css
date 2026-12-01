@@ -46,7 +46,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- 見出し ---------- */
 .hero { text-align: center; padding: 16px 0 8px; }
-.hero h1 { font-size: clamp(1.5rem, 1rem + 2vw, 2.2rem); line-height: 1.4; margin: 0 0 8px; color: var(--green-700); font-weight: 800; }
+.hero h1 { font-size: clamp(1.5rem, 1rem + 2vw, 0rem); line-height: 1.4; margin: 0 0 8px; color: var(--green-700); font-weight: 700; }
 .hero p { margin: 0 0 16px; color: var(--muted); }
 .page-title { font-size: 1.4rem; margin: 12px 0 0; color: var(--green-700); }
 .count { color: var(--muted); margin: 0 0 16px; font-size: .9rem; }
@@ -109,7 +109,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
   display: inline-block; padding: 1px 12px; font-size: .75rem; font-weight: 800;
   background: var(--green-100); color: var(--green-700); border-radius: var(--radius-pill);
 }
-.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.pager { display: flex; align-items: center; justify-content: space-around; gap: 12px; margin-top: 28px; }
 .pager .btn { width: auto; min-width: 100px; }
 .pager-now { font-weight: 800; color: var(--green-700); }
 
@@ -180,7 +180,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 .shutter__sub { color: var(--text); font-weight: 500; font-size: .95rem; }
 
 /* ---------- 検索結果のレスポンシブ：広い画面では2列にして、余白とページ数を減らす ---------- */
-@media (min-width: 720px) {
+@media (orientation: landscape) and (min-width: 560px), (min-width: 720px) {
   .shop-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .thumb { width: 124px; height: 124px; }
 }
@@ -195,19 +195,20 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 .conditions span { padding: 0 12px; background: var(--green-500); color: #fff; font-size: .75rem; border-radius: var(--radius-pill); }
 
 /* ---------- 店舗詳細のレスポンシブ：広い画面では「左に写真・右に文字」 ---------- */
-@media (min-width: 800px) {
+@media (orientation: landscape) and (min-width: 560px), (min-width: 800px) {
   .detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-img { height: 100%; min-height: 380px; aspect-ratio: auto; }
+  .hero-img { height: 100%; min-height: 300px; aspect-ratio: auto; }
   .detail-body { padding: 36px 32px; align-self: center; }
 }
 
 /* ---------- 検索条件入力画面：スクロールなしで1画面に収める ---------- */
 .is-index { height: 100vh; height: 100dvh; }
-.is-index .site-header { padding: clamp(6px, 1.6dvh, 16px); }
+.is-index .site-header { display: none; }
 .is-index .site-footer { padding: 6px 16px 10px; }
 .is-index .container { min-height: 0; display: grid; align-content: center; padding-bottom: 0; }
 .index-layout { display: grid; gap: clamp(8px, 2dvh, 24px); align-items: center; }
 .is-index .hero { padding: 0; }
+.index-logo { margin-bottom: 8px; transform: translateY(-30px);}
 .is-index .hero h1 { margin: 0 0 clamp(2px, 1dvh, 8px); }
 .is-index .hero p { margin: 0; }
 .is-index .form { padding: clamp(14px, 2.4dvh, 24px) 20px; gap: clamp(10px, 1.8dvh, 20px); }
@@ -215,17 +216,23 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 .form-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px; }
 .form-row select { padding-inline: 14px 30px; }
 @media (max-height: 700px) { .is-index .hero p { display: none; } }
-@media (max-height: 520px) {      /* 横向きスマホなど、高さが足りない画面 */
-  html { font-size: 13px; }
-  .is-index .site-header { display: none; }
+/* 横向き（landscape）：高さが足りないので、文字サイズを高さ基準にし、見出しとフォームを左右に並べる。
+   justify-content: space-around で、左右の余白を均等に配分する */
+@media (orientation: landscape) {
+  html { font-size: clamp(13px, min(0.6vw + 13px, 1.4vh + 8px), 19px); }
+  .is-index .container { max-width: 600px; }
+  .index-layout { display: flex; justify-content: space-around; align-items: center; gap: 24px; }
+  .is-index .hero { flex: 0 1 42%; text-align: left; }
+  .is-index .form { flex: 0 1 65%; }
+}
+@media (orientation: landscape) and (max-height: 520px) {   /* 横向きスマホ */
   .is-index .hero h1 { font-size: 1.5rem; }
   .is-index .form { padding: 12px 16px; gap: 8px; }
   .is-index .btn { padding-block: 8px; }
   .is-index .status { margin-top: 4px; }
   input[type="text"], select { padding-block: 8px; }
 }
-@media (min-width: 700px) and (max-height: 520px), (min-width: 820px) {
-  .is-index .container { max-width: 960px; }
-  .index-layout { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .is-index .hero { text-align: left; }
-}
+
+/* タイトル演出を見たことがある／動きを減らす設定のときは、シャッターを出さない */
+.title-seen .shutter { display: none; }
+@media (prefers-reduced-motion: reduce) { .shutter { display: none; } }
