@@ -1,8 +1,35 @@
 {% extends "base.html" %}
 {% block body_class %}is-index{% endblock %}
+
+{% block head_extra %}
+<script>
+  /* タイトル演出を見たことがあるタブでは、最初からシャッターを出さない（ちらつき防止） */
+  try { if (sessionStorage.getItem("titleShown") === "1") document.documentElement.classList.add("title-seen"); } catch (e) {}
+</script>
+{% endblock %}
+
+{% block shutter %}
+<!-- タイトル演出用のシャッター（トップページを開いた最初の1回だけ。動きは static/shutter.js） -->
+<div class="shutter is-closed" id="shutter" aria-hidden="true">
+  <div class="shutter__stack">
+    <div class="shutter__block" style="--i:0"></div>
+    <div class="shutter__block" style="--i:1"></div>
+    <div class="shutter__block" style="--i:2"></div>
+    <div class="shutter__block" style="--i:3"></div>
+    <div class="shutter__handle"></div>
+  </div>
+  <div class="shutter__title">
+    <span class="shutter__logo">ちかめし</span>
+    <span class="shutter__sub">近くのごはんを、さがす</span>
+  </div>
+</div>
+<noscript><style>.shutter { display: none; }</style></noscript>
+{% endblock %}
+
 {% block content %}
 <div class="index-layout">
 <section class="hero">
+  <a class="logo index-logo" href="{{ url_for('index') }}">ちかめし</a>
   <h1>いま近くで、<br>ごはんをさがす</h1>
   <p>現在地のまわりにあるお店を見つけます。</p>
 </section>
@@ -48,5 +75,8 @@
 {% endblock %}
 
 {% block scripts %}
+<!-- shutter.js を読み込めなかったときは、シャッターを隠して画面が閉じたままになるのを防ぐ -->
+<script src="{{ url_for('static', filename='shutter.js') }}"
+        onerror="document.getElementById('shutter').hidden = true"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 {% endblock %}
