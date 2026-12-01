@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}検索結果 | もぐさーち{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">‹ 条件を変える</a>
+<h1 class="page-title">現在地から{{ range_label }}以内</h1>
+<p class="count">{{ total }}件のお店を発見！{% if total %}（{{ page }} / {{ total_pages }}ページ）{% endif %}</p>
+
+{% if not shops %}
+<div class="card empty">
+  <p>条件に合うお店がありませんでした。</p>
+  <p>範囲を広げたり、キーワードを減らしてみてください。</p>
+</div>
+{% endif %}
+
+<ul class="shop-list">
+  {% for shop in shops %}
+  <li>
+    <a class="card shop-card" href="{{ url_for('detail', shop_id=shop.id) }}">
+      <img class="thumb" src="{{ shop.photo.pc.m }}" alt="{{ shop.name }}の写真" loading="lazy" width="104" height="104">
+      <div class="shop-info">
+        <span class="chip">{{ shop.genre.name }}</span>
+        <h2>{{ shop.name }}</h2>
+        <p class="access">{{ shop.access }}</p>
+        <p class="budget">{{ shop.budget.name }}</p>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if total_pages > 1 %}
+<nav class="pager" aria-label="ページ移動">
+  {% if page > 1 %}
+    <a class="btn btn-sub" href="{{ page_url(page - 1) }}">‹ 前へ</a>
+  {% else %}
+    <span class="btn btn-sub is-disabled">‹ 前へ</span>
+  {% endif %}
+  <span class="pager-now">{{ page }} / {{ total_pages }}</span>
+  {% if page < total_pages %}
+    <a class="btn btn-sub" href="{{ page_url(page + 1) }}">次へ ›</a>
+  {% else %}
+    <span class="btn btn-sub is-disabled">次へ ›</span>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

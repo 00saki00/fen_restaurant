@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ shop.name }} | もぐさーち{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}" onclick="if (history.length > 1) { history.back(); return false; }">‹ 検索結果にもどる</a>
+
+<article class="card detail">
+  <img class="hero-img" src="{{ shop.photo.pc.l }}" alt="{{ shop.name }}の写真">
+  <div class="detail-body">
+    <span class="chip">{{ shop.genre.name }}</span>
+    <h1>{{ shop.name }}</h1>
+    {% if shop.catch %}<p class="catch">{{ shop.catch }}</p>{% endif %}
+
+    <dl class="info">
+      <dt>住所</dt><dd>{{ shop.address }}</dd>
+      <dt>アクセス</dt><dd>{{ shop.access }}</dd>
+      <dt>営業時間</dt><dd>{{ shop.open }}</dd>
+      <dt>定休日</dt><dd>{{ shop.close }}</dd>
+      <dt>予算</dt><dd>{{ shop.budget.name }}</dd>
+    </dl>
+
+    <div class="actions">
+      <a class="btn btn-main" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query={{ shop.lat }},{{ shop.lng }}">🗺 地図で見る</a>
+      <a class="btn btn-sub" target="_blank" rel="noopener" href="{{ shop.urls.pc }}">ホットペッパーで見る</a>
+    </div>
+  </div>
+</article>
+{% endblock %}

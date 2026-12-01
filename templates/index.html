@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>いま近くで、ごはんをさがす</h1>
+  <p>現在地のまわりにあるお店を見つけます。</p>
+</section>
+
+<form class="card form" id="search-form" action="{{ url_for('search') }}" method="get">
+  <input type="hidden" name="lat" id="lat">
+  <input type="hidden" name="lng" id="lng">
+
+  <div class="field">
+    <button type="button" class="btn btn-sub" id="locate-btn">📍 現在地を取得する</button>
+    <p class="status" id="status" role="status">⬆ こちらをクリック！</p>
+  </div>
+
+  <div class="field">
+    <label for="range">検索する範囲</label>
+    <select name="range" id="range">
+      {% for code, label in ranges.items() %}
+      <option value="{{ code }}" {{ 'selected' if code == default_range }}>{{ label }}以内</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="genre">ジャンル</label>
+    <select name="genre" id="genre">
+      <option value="">指定なし</option>
+      {% for code, name in genres.items() %}
+      <option value="{{ code }}">{{ name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="keyword">キーワード</label>
+    <input type="text" name="keyword" id="keyword" maxlength="50" placeholder="例：ランチ、個室、駅名">
+  </div>
+
+  <button type="submit" class="btn btn-main" id="submit-btn" disabled>この条件でさがす</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

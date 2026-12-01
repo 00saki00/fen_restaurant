@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card empty">
+  <p>{{ message }}</p>
+  <a class="btn btn-main" href="{{ url_for('index') }}">検索画面にもどる</a>
+</div>
+{% endblock %}

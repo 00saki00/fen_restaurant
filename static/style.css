@@ -1,0 +1,123 @@
+/* ---------- 色・形のルール（ここを変えると全体の雰囲気が変わる） ---------- */
+:root {
+  --bg: #f3f5ef;          /* 背景：ごく薄いグリーンがかったクリーム */
+  --surface: #fdfdf9;     /* カードの面 */
+  --green-700: #566f5e;   /* 濃いくすみグリーン（文字・主ボタン） */
+  --green-500: #84a08c;   /* くすみグリーン（基調色） */
+  --green-300: #b7cbbd;   /* 薄いくすみグリーン（影・枠） */
+  --green-100: #e3ece4;   /* とても薄いグリーン（面） */
+  --text: #38463d;
+  --muted: #6f7d74;
+  --error: #b5654f;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow: 0 6px 0 rgba(86, 111, 94, .14), 0 14px 24px rgba(86, 111, 94, .10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.container { max-width: 640px; margin: 0 auto; padding: 8px 16px 48px; }
+
+/* ---------- ヘッダー・フッター ---------- */
+.site-header { padding: 16px; text-align: center; }
+.logo {
+  display: inline-block; padding: 6px 28px;
+  background: var(--green-500); color: #fff;
+  font-weight: 800; font-size: 1.25rem; letter-spacing: .1em;
+  text-decoration: none; border-radius: var(--radius-pill);
+  box-shadow: 0 4px 0 var(--green-700);
+}
+.site-footer { text-align: center; padding: 24px 16px 40px; font-size: .75rem; color: var(--muted); }
+
+/* ---------- 見出し ---------- */
+.hero { text-align: center; padding: 16px 0 8px; }
+.hero h1 { font-size: 1.9rem; line-height: 1.4; margin: 0 0 8px; color: var(--green-700); font-weight: 800; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.page-title { font-size: 1.4rem; margin: 12px 0 0; color: var(--green-700); }
+.count { color: var(--muted); margin: 0 0 16px; font-size: .9rem; }
+
+/* ---------- カード（ぷっくりした面） ---------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 2px solid var(--green-100);
+}
+
+/* ---------- フォーム ---------- */
+.form { padding: 24px 20px; display: grid; gap: 20px; }
+.field label { display: block; font-weight: 800; margin-bottom: 6px; color: var(--green-700); font-size: .9rem; }
+input[type="text"], select {
+  width: 100%; padding: 12px 18px; font: inherit; color: var(--text);
+  background-color: var(--green-100); border: 2px solid transparent; border-radius: var(--radius-pill);
+}
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--green-700) 50%), linear-gradient(135deg, var(--green-700) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+  background-size: 6px 6px; background-repeat: no-repeat;
+}
+input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--green-500); outline-offset: 3px;
+}
+.status { margin: 8px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
+.status.is-error { color: var(--error); }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block; width: 100%; padding: 14px 24px;
+  font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer;
+  border: 0; border-radius: var(--radius-pill);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-main { background: var(--green-700); color: #fff; box-shadow: 0 5px 0 #3f5446; }
+.btn-sub  { background: var(--green-100); color: var(--green-700); box-shadow: 0 5px 0 var(--green-300); }
+.btn:hover:not(:disabled):not(.is-disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled):not(.is-disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.btn:disabled, .btn.is-disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- 検索結果 ---------- */
+.back { display: inline-block; margin: 8px 4px; color: var(--green-700); font-weight: 800; text-decoration: none; }
+.shop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.shop-card { display: flex; gap: 14px; padding: 14px; text-decoration: none; transition: transform .15s ease; }
+.shop-card:hover { transform: translateY(-3px); }
+.thumb { width: 104px; height: 104px; flex: none; object-fit: cover; border-radius: 22px; background: var(--green-100); }
+.shop-info { min-width: 0; }
+.shop-info h2 { margin: 4px 0; font-size: 1.05rem; line-height: 1.4; }
+.access, .budget { margin: 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.chip {
+  display: inline-block; padding: 1px 12px; font-size: .75rem; font-weight: 800;
+  background: var(--green-100); color: var(--green-700); border-radius: var(--radius-pill);
+}
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.pager .btn { width: auto; min-width: 100px; }
+.pager-now { font-weight: 800; color: var(--green-700); }
+
+/* ---------- 詳細 ---------- */
+.detail { overflow: hidden; }
+.hero-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--green-100); }
+.detail-body { padding: 20px; }
+.detail-body h1 { margin: 6px 0; font-size: 1.5rem; line-height: 1.4; color: var(--green-700); }
+.catch { margin: 0 0 12px; color: var(--muted); }
+.info { display: grid; grid-template-columns: 6em 1fr; gap: 10px 12px; margin: 16px 0 24px; }
+.info dt { font-weight: 800; color: var(--green-700); }
+.info dd { margin: 0; }
+.actions { display: grid; gap: 14px; }
+
+/* ---------- 空・エラー表示 ---------- */
+.empty { padding: 32px 20px; text-align: center; display: grid; gap: 12px; }
+.empty p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
