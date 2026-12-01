@@ -1,7 +1,8 @@
 {% extends "base.html" %}
-{% block title %}{{ shop.name }} | もぐさーち{% endblock %}
+{% block title %}{{ shop.name }} | ちかめし{% endblock %}
+{% block container_class %}container--wide{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('index') }}" onclick="if (history.length > 1) { history.back(); return false; }">‹ 検索結果にもどる</a>
+<a class="back" href="{{ url_for('index') }}" data-back>‹ 検索結果にもどる</a>
 
 <article class="card detail">
   <img class="hero-img" src="{{ shop.photo.pc.l }}" alt="{{ shop.name }}の写真">
@@ -15,7 +16,7 @@
       <dt>アクセス</dt><dd>{{ shop.access }}</dd>
       <dt>営業時間</dt><dd>{{ shop.open }}</dd>
       <dt>定休日</dt><dd>{{ shop.close }}</dd>
-      <dt>予算</dt><dd>{{ shop.budget.name }}</dd>
+      <dt>予算</dt><dd>{{ shop.budget | budget or "—" }}</dd>
     </dl>
 
     <div class="actions">
