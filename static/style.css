@@ -43,6 +43,7 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 4px 0 var(--green-700);
 }
 .site-footer { text-align: center; padding: 24px 16px 40px; font-size: .75rem; color: var(--muted); }
+.site-footer .copyright { margin: 4px 0 0; }
 
 /* ---------- 見出し ---------- */
 .hero { text-align: center; padding: 16px 0 8px; }
@@ -215,7 +216,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 .is-index .btn { padding-block: clamp(10px, 1.6dvh, 14px); }
 .form-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px; }
 .form-row select { padding-inline: 14px 30px; }
-@media (max-height: 700px) { .is-index .hero p { display: none; } }
+@media (max-height: 700px) and (orientation: portrait) { .is-index .hero p { display: none; } }
 /* 横向き（landscape）：高さが足りないので、文字サイズを高さ基準にし、見出しとフォームを左右に並べる。
    justify-content: space-around で、左右の余白を均等に配分する */
 @media (orientation: landscape) {
