@@ -43,7 +43,7 @@ class ApiError(Exception):
 def call_api(**params):
     """ホットペッパーAPIを呼び出し、results の中身を返す。"""
     if not API_KEY:
-        raise ApiError("APIキーが設定されていません。.env ファイルを確認してください。")
+        raise ApiError("APIキーが設定されていみたいです。.env ファイルを確認してください。")
     params.update(key=API_KEY, format="json")
     try:
         res = requests.get(API_URL, params=params, timeout=10)
@@ -101,9 +101,9 @@ def search():
         lat = float(request.args["lat"])
         lng = float(request.args["lng"])
     except (KeyError, ValueError):
-        return render_template("error.html", message="現在地が取得できていません。もう一度検索してください。"), 400
+        return render_template("error.html", message="現在地が取得できていません。もう一度検索してください╭( ๐_๐)╮"), 400
     if not (-90 <= lat <= 90 and -180 <= lng <= 180):
-        return render_template("error.html", message="位置情報が正しくありません。"), 400
+        return render_template("error.html", message="位置情報が正しくありません╭( ๐_๐)╮"), 400
 
     range_code, genre, keyword = read_conditions()
     page = max(request.args.get("page", 1, type=int), 1)
@@ -153,7 +153,7 @@ def detail(shop_id):
 
 @app.errorhandler(404)
 def not_found(_e):
-    return render_template("error.html", message="ページが見つかりませんでした。"), 404
+    return render_template("error.html", message="ページが見つかりませんでした╭( ๐_๐)╮"), 404
 
 
 if __name__ == "__main__":
