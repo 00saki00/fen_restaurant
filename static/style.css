@@ -208,7 +208,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 .is-index .container { min-height: 0; display: grid; align-content: center; padding-bottom: 0; }
 .index-layout { display: grid; gap: clamp(8px, 2dvh, 24px); align-items: center; }
 .is-index .hero { padding: 0; }
-.index-logo { margin-bottom: 8px; transform: translateY(-30px);}
+.index-logo { margin-bottom: 8px; transform: translate(-8px,-30px);}
 .is-index .hero h1 { margin: 0 0 clamp(2px, 1dvh, 8px); }
 .is-index .hero p { margin: 0; }
 .is-index .form { padding: clamp(14px, 2.4dvh, 24px) 20px; gap: clamp(10px, 1.8dvh, 20px); }
