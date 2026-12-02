@@ -8,6 +8,7 @@
 import math
 import os
 import re
+from urllib.parse import urlsplit
 
 import requests
 from dotenv import load_dotenv
@@ -148,7 +149,14 @@ def detail(shop_id):
         return render_template("error.html", message=str(e)), 502
     if not results["shop"]:
         abort(404)
-    return render_template("detail.html", shop=results["shop"][0])
+    back_url = url_for("index")
+    referrer = urlsplit(request.referrer or "")
+    search_url = url_for("search")
+    if referrer.path == search_url:
+        back_url = search_url
+        if referrer.query:
+            back_url += f"?{referrer.query}"
+    return render_template("detail.html", shop=results["shop"][0], back_url=back_url)
 
 
 @app.errorhandler(404)

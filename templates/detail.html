@@ -2,7 +2,7 @@
 {% block title %}{{ shop.name }} | もぐさーち{% endblock %}
 {% block container_class %}container--wide{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('index') }}" data-back>‹ 検索結果にもどる</a>
+<a class="back" href="{{ back_url }}">‹ 検索結果にもどる</a>
 
 <article class="card detail">
   <img class="hero-img" src="{{ shop.photo.pc.l }}" alt="{{ shop.name }}の写真">
