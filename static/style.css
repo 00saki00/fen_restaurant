@@ -224,7 +224,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
   .is-index .container { max-width: 800px; }
   .index-layout { display: flex; justify-content: space-around; align-items: center; gap: 24px; }
   .is-index .hero { flex: 0 1 42%; text-align: left; }
-  .is-index .form { flex: 0 1 65%; }
+  .is-index .form { flex: 0 1 65%; transform: translateX(50px);}
 }
 @media (orientation: landscape) and (max-height: 520px) {   /* 横向きスマホ */
   .is-index .hero h1 { font-size: 1.5rem; }
