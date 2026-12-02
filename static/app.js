@@ -48,24 +48,24 @@ locateBtn.addEventListener("click", () => {
     return;
   }
   locateBtn.disabled = true;
-  setStatus("現在地を取得しています…");
+  setStatus("現在地の取得中………ﾍ(*¨)ﾉ");
 
   navigator.geolocation.getCurrentPosition(
     // 成功したとき
     (pos) => {
       const { latitude, longitude } = pos.coords;
       saveLocation(latitude, longitude);
-      applyLocation(latitude, longitude, "現在地を取得しました ✓");
+      applyLocation(latitude, longitude, "現在地の取得完了\\( ˙꒳​˙ \\三/ ˙꒳​˙)/");
     },
     // 失敗したとき
     (err) => {
       const messages = {
-        1: "位置情報の利用が許可されていません。ブラウザの設定を確認してください",
-        2: "現在地を特定できませんでした",
-        3: "時間内に取得できませんでした。もう一度お試しください",
+        1: "位置情報の利用が許可されていません。ブラウザの設定を確認してください(´··`)",
+        2: "現在地を特定できませんでした(´··`)",
+        3: "時間内に取得できませんでした。もう一度お試しください(´··`)",
       };
       locateBtn.disabled = false;
-      setStatus(messages[err.code] || "現在地を取得できませんでした", true);
+      setStatus(messages[err.code] || "現在地を取得できませんでした(´··`)", true);
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
@@ -74,5 +74,5 @@ locateBtn.addEventListener("click", () => {
 // ページを開いたとき：保存済みの現在地があれば、そのまま使う
 const saved = loadLocation();
 if (saved) {
-  applyLocation(saved.lat, saved.lng, "現在地は取得済みです ✓");
+  applyLocation(saved.lat, saved.lng, "現在地は取得済みですᐛ)b");
 }
